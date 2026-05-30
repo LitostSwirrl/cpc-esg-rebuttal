@@ -45,7 +45,7 @@ The mapping: 78 of 88 valid penalties are accounted for in the 18 cases. The rem
 |------|-------------|
 | `2024_1328_塑膠工業_台灣中油股份有限公司_中油_永續報告書.pdf` | CPC's full 2024 ESG Report (162 pages, 17.9MB) |
 | `中油宣稱.jpg` | Screenshot of ESG Report p.102 — the specific claim being rebutted |
-| `列管事業污染源裁處資料_2024_39925_20260211.csv` | **Full government penalty database** — 44,053 records of all companies, from 透明足跡 (Transparency Footprint) |
+| `列管事業污染源裁處資料_2024_39925_20260211.csv` | **Full government penalty database** — 39,925 records of all companies, from 透明足跡 (Transparency Footprint) |
 | `永續獎與環境相關資料拼接-20260213.xlsx` | Cross-referenced sustainability award + environmental data |
 
 ## Key ESG Report Pages
@@ -70,7 +70,7 @@ Columns: `document_no`, `fac_name`, `transgress_date`, `penalty_date`, `penalty_
 - `is_major` indicates if individual fine ≥ NT$300,000
 
 ### `列管事業污染源裁處資料_2024_39925_20260211.csv` (Government Database)
-~44,053 rows covering ALL companies' environmental penalties in 2024. Columns include: `ems_no`, `fac_name`, `county_name`, `document_no`, `transgress_date`, `transgress_law`, `penalty_money`, `penalty_date`, `ispetition`, `transgress_type`, etc.
+39,925 rows covering ALL companies' environmental penalties in 2024. Columns include: `ems_no`, `fac_name`, `county_name`, `document_no`, `transgress_date`, `transgress_law`, `penalty_money`, `penalty_date`, `ispetition`, `transgress_type`, etc. Note: `document_no` is **not globally unique** in this dataset (county-issued numbers collide across companies), so always filter by `fac_name` + `transgress_type` when isolating CPC records.
 
 ## Key Facilities Mentioned
 
@@ -108,4 +108,6 @@ The main analysis appears **complete**. The rebuttal report (`查核報告.md`) 
 - In the summary CSV and report, amounts are in 萬元 (10,000 NT$)
 - Date format: YYYY-MM-DD
 - The government dataset filename indicates: `列管事業污染源裁處資料_2024_39925_20260211` = "Regulated business pollution source penalty data, 2024, 39,925 records, downloaded 2026-02-11"
-- This is NOT a git repository
+- This IS a git repository
+- `audit_verify.py` re-derives and asserts every figure in the rebuttal report directly from the two source CSVs; run `python3 audit_verify.py` after any data update to re-validate
+- `中油_資料完整性查核_audit.md` is the data-integrity audit report (full check log + provenance notes)
